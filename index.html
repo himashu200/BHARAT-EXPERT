@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BHARAT EXPERT | Real Stock Trading Services</title>
+    <!-- Google Fonts & simple styling reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* container utility */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header / nav */
+        .header {
+            background: #0a2b1e;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FACC15, #F59E0B);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+        .logo span {
+            font-size: 0.85rem;
+            font-weight: 400;
+            display: block;
+            color: #cbd5e1;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #f1f5f9;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #FACC15;
+        }
+
+        /* sections general */
+        .section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: #F59E0B;
+            border-radius: 4px;
+        }
+
+        /* hero / about summary */
+        .hero {
+            background: linear-gradient(120deg, #fef9e8 0%, #ffffff 100%);
+            border-radius: 2rem;
+            padding: 2.2rem 2rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+        }
+        .hero h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0a2b1e;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: #1e293b;
+            max-width: 80%;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid #eef2ff;
+        }
+        .contact-info {
+            flex: 1.2;
+        }
+        .contact-detail-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .contact-icon {
+            font-size: 1.6rem;
+            min-width: 40px;
+        }
+        .contact-detail-item strong {
+            width: 80px;
+            font-weight: 600;
+        }
+        .contact-detail-item a, .contact-detail-item span {
+            color: #1e293b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .map-placeholder {
+            flex: 1;
+            background: #eef2ff;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            color: #2c3e66;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px dashed #cbd5e1;
+        }
+
+        /* cards or simple text */
+        .about-text {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .legal-box {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #eef2ff;
+        }
+        .legal-box h3 {
+            color: #0f3b2c;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid #F59E0B;
+            padding-left: 1rem;
+        }
+        .legal-box p, .legal-box li {
+            color: #2d3a4b;
+            margin-bottom: 0.8rem;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #cbd5e6;
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .footer-copyright {
+            border-top: 1px solid #2d3a4b;
+            padding-top: 1.5rem;
+            margin-top: 1rem;
+            font-weight: 400;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .footer-links a {
+            color: #FACC15;
+            text-decoration: none;
+        }
+        button, .btn-like {
+            background: none;
+            border: none;
+        }
+        .responsive-table {
+            overflow-x: auto;
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                gap: 1.2rem;
+                justify-content: center;
+            }
+            .hero p {
+                max-width: 100%;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .contact-detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.3rem;
+            }
+            .contact-detail-item strong {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>BHARAT EXPERT</h1>
+                <span>real stock trading services</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#privacy">Privacy</a></li>
+                <li><a href="#terms">Terms</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Home / Hero Section with business highlight -->
+    <section id="home" class="section">
+        <div class="container">
+            <div class="hero">
+                <h2>BHARAT EXPERT – Trusted Stock Market Partner</h2>
+                <p>Real stock trading services with transparency, expertise, and data-driven strategies. Based in Gujarat, serving traders across India.</p>
+                <p style="margin-top: 1rem; font-weight: 500;">📞 For expert guidance: <strong>9998666835</strong> | ✉️ <strong>Sedvahit123@gmail.com</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About BHARAT EXPERT</h2>
+            <div class="about-text">
+                <p><strong>BHARAT EXPERT</strong> is a premier firm dedicated to <strong>real stock trading services</strong>. With deep roots in the financial markets, we combine market research, technical analysis, and disciplined risk management to help our clients navigate the complexities of equity, derivatives, and commodity trading. Our mission is to empower traders and investors with actionable insights and execution support that align with their financial goals.</p>
+                <p style="margin-top: 1rem;">📍 Headquartered in Keshod, Junagadh District, Gujarat, we serve a growing community of retail and institutional participants. Whether you are a novice or a seasoned trader, BHARAT EXPERT provides real-time market intelligence and strategic stock trading services designed for consistent growth.</p>
+                <p style="margin-top: 1rem;"><strong>Our edge:</strong> Real-time data, disciplined trade setups, and personalized advisory rooted in Indian market dynamics. We believe in ethical practices and long-term client relationships.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page Section (contact details, address, map-like info) -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-detail-item">
+                        <span class="contact-icon">📞</span>
+                        <strong>Mobile:</strong>
+                        <a href="tel:+919998866835">9998666835</a>
+                    </div>
+                    <div class="contact-detail-item">
+                        <span class="contact-icon">✉️</span>
+                        <strong>Email:</strong>
+                        <a href="mailto:Sedvahit123@gmail.com">Sedvahit123@gmail.com</a>
+                    </div>
+                    <div class="contact-detail-item">
+                        <span class="contact-icon">📍</span>
+                        <strong>Address:</strong>
+                        <span>Keshod, Junagadh District, Gujarat, India (IN) - 362220</span>
+                    </div>
+                    <div class="contact-detail-item">
+                        <span class="contact-icon">🕒</span>
+                        <strong>Business Hours:</strong>
+                        <span>Mon-Fri: 9:30 AM – 5:30 PM (Market hours support)</span>
+                    </div>
+                </div>
+                <div class="map-placeholder">
+                    <div style="font-size: 2.5rem;">📍</div>
+                    <p style="margin-top: 0.5rem;"><strong>BHARAT EXPERT</strong><br>Keshod, Junagadh, Gujarat - 362220<br>India</p>
+                    <p style="font-size: 0.85rem; margin-top: 0.8rem;">(Serving stock traders across India)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Policy Section -->
+    <section id="privacy" class="section">
+        <div class="container">
+            <h2 class="section-title">Privacy Policy</h2>
+            <div class="legal-box">
+                <h3>Information Collection & Use</h3>
+                <p>BHARAT EXPERT (“we”, “our”, “us”) respects your privacy. We collect personal information (name, contact number, email address, trading preferences) only when voluntarily provided by clients or prospects via our communication channels. This data is used solely to deliver real stock trading services, send market updates, respond to inquiries, and improve our offerings.</p>
+                <h3>Data Protection</h3>
+                <p>We implement reasonable security measures to protect your information from unauthorized access, disclosure, or misuse. However, no method of transmission over the internet is 100% secure. We do not sell, trade, or rent your personal data to third parties for marketing purposes.</p>
+                <h3>Cookies & Tracking</h3>
+                <p>Our website may use basic cookies to enhance user experience. You can adjust browser settings to refuse cookies. Third-party links are not covered by this policy.</p>
+                <h3>Your Rights</h3>
+                <p>You may request access, correction, or deletion of your personal data by contacting us at Sedvahit123@gmail.com. We retain data as necessary to comply with legal obligations.</p>
+                <p><em>Last updated: May 2026</em></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms and Condition Section -->
+    <section id="terms" class="section">
+        <div class="container">
+            <h2 class="section-title">Terms & Conditions</h2>
+            <div class="legal-box">
+                <h3>Acceptance of Terms</h3>
+                <p>By accessing or using the services of BHARAT EXPERT (including website, advisory, trading signals, and related communications), you agree to be bound by these Terms & Conditions. If you do not agree, please refrain from using our services.</p>
+                <h3>Risk Disclosure</h3>
+                <p>Stock trading and investments involve substantial risk of loss and are not suitable for every investor. Past performance does not guarantee future results. BHARAT EXPERT provides real stock trading services and market insights for educational and informational purposes only. Any decision to buy, sell, or hold securities is your sole responsibility. We strongly recommend consulting with a certified financial advisor.</p>
+                <h3>Services & Limitation of Liability</h3>
+                <p>We strive to deliver accurate and timely information but do not warrant completeness or reliability. BHARAT EXPERT, its directors, or employees shall not be liable for any direct, indirect, incidental, or consequential losses arising from the use of our trading insights or recommendations.</p>
+                <h3>Intellectual Property</h3>
+                <p>All content, logos, and materials on this website are owned by BHARAT EXPERT. Unauthorized reproduction or distribution is prohibited.</p>
+                <h3>Governing Law & Jurisdiction</h3>
+                <p>These terms shall be governed by laws of India. Any disputes shall be subject to exclusive jurisdiction of courts in Junagadh, Gujarat.</p>
+                <h3>Modifications</h3>
+                <p>We reserve the right to update these Terms at any time. Continued use of services constitutes acceptance of revised terms.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer with copyright and extra contact info -->
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms & Conditions</a>
+        </div>
+        <div style="margin-bottom: 1rem;">
+            <p>📞 9998666835 | ✉️ Sedvahit123@gmail.com</p>
+            <p>📍 Keshod, Junagadh District, Gujarat, India - 362220</p>
+        </div>
+        <div class="footer-copyright">
+            © 2026 <strong>BHARAT EXPERT</strong> — Real Stock Trading Services. All rights reserved. Copyright by BHARAT EXPERT.
+        </div>
+    </div>
+</footer>
+
+<!-- small extra: ensure section navigation works with sticky header offset -->
+<script>
+    (function() {
+        // smooth scroll with offset for fixed header
+        const navLinks = document.querySelectorAll('.nav-links a, .footer-links a');
+        navLinks.forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        const headerHeight = document.querySelector('.header').offsetHeight;
+                        const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                        // update URL hash without jumping
+                        history.pushState(null, null, targetId);
+                    }
+                }
+            });
+        });
+        // if page loads with hash, adjust scroll
+        if (window.location.hash) {
+            setTimeout(() => {
+                const hash = window.location.hash;
+                const el = document.querySelector(hash);
+                if (el) {
+                    const headerHeight = document.querySelector('.header').offsetHeight;
+                    const pos = el.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
+                    window.scrollTo({ top: pos, behavior: 'smooth' });
+                }
+            }, 100);
+        }
+    })();
+</script>
+</body>
+</html>
